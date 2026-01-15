@@ -1,0 +1,23 @@
+# Query templates used to generate Google image search requests per class.
+# Keep them short; add negative keywords to reduce noise (clipart/icons/diagrams).
+
+context_terms:
+  - "hospital"
+  - "ward"
+  - "ICU"
+
+negative_terms:
+  - "-clipart"
+  - "-icon"
+  - "-vector"
+  - "-drawing"
+  - "-diagram"
+  - "-cartoon"
+  - "-logo"
+
+templates:
+  - "{name} photo {context} {negatives}"
+  - "{name} in hospital {negatives}"
+  - "{name} bedside {negatives}"
+
+

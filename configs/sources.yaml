@@ -1,0 +1,51 @@
+# Domain allowlist + how to verify licensing.
+#
+# This is intentionally conservative for redistribution.
+# You can expand it once you implement per-domain license extraction.
+
+sources:
+  - name: "Wikimedia Commons"
+    enabled: true
+    allowed_domains:
+      - "commons.wikimedia.org"
+    license_strategy: "wikimedia_commons"
+
+  - name: "Wikipedia"
+    enabled: true
+    allowed_domains:
+      - "en.wikipedia.org"
+      - "de.wikipedia.org"
+      - "fr.wikipedia.org"
+    license_strategy: "wikipedia_file_page"
+
+  - name: "US Government (selected)"
+    enabled: true
+    allowed_domains:
+      - "cdc.gov"
+      - "www.cdc.gov"
+      - "nih.gov"
+      - "www.nih.gov"
+      - "fda.gov"
+      - "www.fda.gov"
+      - "nlm.nih.gov"
+      - "www.nlm.nih.gov"
+      - "medlineplus.gov"
+      - "www.medlineplus.gov"
+      - "health.mil"
+      - "www.health.mil"
+    license_strategy: "us_gov_verify_page"
+
+  # NOTE: These sources can increase candidate volume a lot, but license extraction MUST be implemented
+  # before downloading/redistributing any images from them.
+  - name: "Flickr (Creative Commons content)"
+    enabled: true
+    allowed_domains:
+      - "flickr.com"
+      - "www.flickr.com"
+    license_strategy: "flickr_page"
+
+default_behavior:
+  # internal research mode: allow discovery across the web (no domain gate at collection-time)
+  unknown_domain: "allow"
+
+

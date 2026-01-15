@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Local secrets / helper files
+google_info
+
+# Data artifacts (do not commit raw images)
+data/
+runs/
+
+# Manifests are intended to be tracked; keep them versioned
+!data/manifests/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# external repos
+UniDepth/
+colab/
+sam3/

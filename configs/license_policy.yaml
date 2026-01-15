@@ -1,0 +1,39 @@
+# License allowlist/denylist for a redistributable dataset.
+#
+# IMPORTANT:
+# - We only accept images when the source page explicitly states an allowlisted license
+#   or is an explicit public-domain source.
+# - Google "usage rights" labels are treated as hints only.
+
+allowlist:
+  # Public domain / CC0 style
+  - id: "PUBLIC_DOMAIN"
+    notes: "Public domain / not subject to copyright (verify source statement)."
+  - id: "CC0-1.0"
+    notes: "Creative Commons Zero."
+
+  # Attribution licenses (redistributable)
+  - id: "CC-BY-4.0"
+  - id: "CC-BY-3.0"
+  - id: "CC-BY-2.0"
+
+  # Share-alike licenses (redistributable, but requires downstream compliance)
+  - id: "CC-BY-SA-4.0"
+  - id: "CC-BY-SA-3.0"
+
+denylist:
+  - id: "UNKNOWN"
+    notes: "License not stated clearly on the source page."
+  - id: "ALL_RIGHTS_RESERVED"
+  - id: "CC-BY-NC-*"
+    notes: "Non-commercial; cannot be used for commercial training and complicates redistribution."
+  - id: "CC-BY-ND-*"
+    notes: "No-derivatives; typically incompatible with dataset usage and transformations."
+
+requirements:
+  store_provenance: true
+  store_attribution: true
+  store_source_page_url: true
+  store_retrieval_timestamp: true
+
+
